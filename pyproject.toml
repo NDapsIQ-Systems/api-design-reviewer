@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Scores an OpenAPI spec and lists fixes by priority; usable as a CI gate."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "NDapsIQ Systems" }]
 dependencies = ["langgraph>=1.1", "pyyaml>=6"]
 
