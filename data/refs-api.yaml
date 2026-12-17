@@ -1,0 +1,34 @@
+# Uses $ref for responses, parameters and schemas, the way real specs do.
+openapi: 3.0.3
+info: {title: Shipments API, version: 1.0.0}
+servers: [{url: https://api.example.com/v2}]
+security: [{bearer: []}]
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  parameters:
+    Limit: {name: limit, in: query, schema: {type: integer}}
+  schemas:
+    ShipmentList: {type: array, items: {type: object}}
+  responses:
+    ShipmentsOk:
+      description: ok
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/ShipmentList"}
+    Problem: {description: problem details}
+paths:
+  /shipments:
+    parameters:
+      - $ref: "#/components/parameters/Limit"
+    get:
+      summary: List shipments
+      responses:
+        "200": {$ref: "#/components/responses/ShipmentsOk"}
+        "400": {$ref: "#/components/responses/Problem"}
+  /unpaged:
+    get:
+      summary: List things with no paging
+      responses:
+        "200": {$ref: "#/components/responses/ShipmentsOk"}
+        "500": {$ref: "#/components/responses/Problem"}
